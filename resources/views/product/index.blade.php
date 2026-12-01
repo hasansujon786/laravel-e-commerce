@@ -16,7 +16,7 @@
                         <th scope="col" class="px-4 py-3 text-left">ID</th>
                         <th scope="col" class="px-4 py-3 text-left">Name</th>
                         <th scope="col" class="px-4 py-3 text-left">Slug</th>
-                        <th scope="col" class="px-4 py-3 text-left">Image</th>
+                        <th scope="col" class="px-4 py-3 text-left">Thumbnail</th>
                         <th scope="col" class="px-4 py-3 text-left">Created At</th>
                         <th scope="col" class="px-4 py-3 text-left">Updated At</th>
                         <th scope="col" class="px-4 py-3 text-left">Actions</th>
@@ -29,9 +29,9 @@
                             <td class="px-4 py-3">{{ $product->name }}</td>
                             <td class="px-4 py-3">{{ $product->slug }}</td>
                             <td class="px-4 py-3">
-                                @if ($product->image)
+                                @if ($product->thumbnail)
                                     <img
-                                        src="{{ Storage::url($product->image) }}"
+                                        src="{{ Storage::url($product->thumbnail) }}"
                                         alt="{{ $product->name }}"
                                         class="h-10 w-10 rounded object-cover" />
                                 @endif

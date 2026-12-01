@@ -28,6 +28,9 @@ return new class extends Migration
             $table->decimal('sale_price', 10, 2);
             $table->integer('stock_quantity')->nullable();
 
+            $table->string('thumbnail')->nullable();
+            $table->json('images')->nullable();
+
             $table->foreignId('brand_id')->constrained('brands')->cascadeOnDelete();
             $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
             $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();

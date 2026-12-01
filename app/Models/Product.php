@@ -22,6 +22,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'brand_id',
     'category_id',
     'created_by',
+
+    'thumbnail',
+    'images',
 ])]
 class Product extends Model
 {
@@ -33,6 +36,7 @@ class Product extends Model
             'regular_price' => 'decimal:2',
             'sale_price' => 'decimal:2',
             'stock_quantity' => 'integer',
+            'images' => 'array',
         ];
     }
 
