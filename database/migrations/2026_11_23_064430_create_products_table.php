@@ -14,16 +14,19 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('slug');
-            $table->decimal('regular_price', 10, 2);
-            $table->decimal('sale_price', 10, 2);
+            $table->string('slug')->unique();
             $table->string('sku')->nullable();
-            $table->integer('stock_quantity')->nullable();
-            $table->enum('stock_status', ['instock', 'outofstock']);
-            $table->string('featured')->default('no');
+
             $table->string('short_description')->nullable();
             $table->text('description')->nullable();
+
+            $table->enum('stock_status', ['instock', 'outofstock']);
+            $table->string('featured')->default('no');
             $table->string('status')->default('draft');
+
+            $table->decimal('regular_price', 10, 2);
+            $table->decimal('sale_price', 10, 2);
+            $table->integer('stock_quantity')->nullable();
 
             $table->foreignId('brand_id')->constrained('brands')->cascadeOnDelete();
             $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();

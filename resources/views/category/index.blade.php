@@ -1,10 +1,6 @@
 <x-main-layout>
     <div class="space-y-4">
-        @if (session('status'))
-            <div class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-                {{ session('status') }}
-            </div>
-        @endif
+        <x-top-status />
 
         <div class="flex items-center justify-between gap-4">
             <h1 class="text-xl font-semibold text-slate-100">Categories</h1>
@@ -34,9 +30,7 @@
                             <td class="px-4 py-3">{{ $category->slug }}</td>
                             <td class="px-4 py-3">
                                 @if ($category->image)
-                                    <img
-                                        src="{{ Storage::url($category->image) }}"
-                                        alt="{{ $category->name }}"
+                                    <img src="{{ Storage::url($category->image) }}" alt="{{ $category->name }}"
                                         class="h-10 w-10 rounded object-cover" />
                                 @endif
                             </td>
