@@ -1,6 +1,6 @@
 <x-main-layout>
     <div class="space-y-4">
-        <x-top-status/>
+        <x-top-status />
 
         <div class="flex items-center justify-between gap-4">
             <h1 class="text-xl font-semibold text-slate-100">Proudcts</h1>
@@ -30,9 +30,7 @@
                             <td class="px-4 py-3">{{ $product->slug }}</td>
                             <td class="px-4 py-3">
                                 @if ($product->thumbnail)
-                                    <img
-                                        src="{{ Storage::url($product->thumbnail) }}"
-                                        alt="{{ $product->name }}"
+                                    <img src="{{ Storage::url($product->thumbnail) }}" alt="{{ $product->name }}"
                                         class="h-10 w-10 rounded object-cover" />
                                 @endif
                             </td>
@@ -40,14 +38,20 @@
                             <td class="px-4 py-3">{{ $product->updated_at?->format('Y-m-d H:i') }}</td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-3">
-                                    <a href="{{ route('products.edit', $product) }}"
-                                        class="text-slate-300 hover:text-white">Edit</a>
-                                    <form method="POST" action="{{ route('products.destroy', $product) }}"
-                                        onsubmit="return confirm('Delete this category?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-400 hover:text-red-300">Delete</button>
-                                    </form>
+                                    @can('update', $product)
+                                        <a href="{{ route('products.edit', $product) }}"
+                                            class="text-slate-300 hover:text-white">Edit</a>
+                                    @endcan
+
+                                    @can('access-admin-panel')
+                                        <form method="POST" action="{{ route('products.destroy', $product) }}"
+                                            onsubmit="return confirm('Delete this category?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-red-400 hover:text-red-300">Delete</button>
+                                        </form>
+                                    @endcan
+
                                 </div>
                             </td>
                         </tr>

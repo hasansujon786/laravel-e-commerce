@@ -10,6 +10,7 @@ use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -130,6 +131,8 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product): RedirectResponse
     {
+        Gate::authorize('update', $product);
+
         $validated = $request->validate(
             [
                 'name' => ['required', 'string', 'max:255'],
@@ -198,6 +201,8 @@ class ProductController extends Controller
      */
     public function destroy(Product $product): RedirectResponse
     {
+        Gate::authorize('delete', $product);
+
         $thumbnail = $product->thumbnail;
         if ($thumbnail && Storage::disk('public')->exists($thumbnail)) {
             Storage::disk('public')->delete($thumbnail);
