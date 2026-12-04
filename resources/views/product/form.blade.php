@@ -3,73 +3,27 @@
     @method('PUT')
 @endif
 
-{{-- dd($product->images) --}}
+<x-validation-errors />
 
 
 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
     {{-- Name --}}
-    <div class="space-y-1">
-        <label for="name" class="block text-sm font-medium text-slate-300">Name</label>
-        <input id="name" name="name" type="text" autocomplete="off" value="{{ old('name', $product?->name) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('name') border-red-500 @enderror">
-        @error('name')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="name" label="Name" autocomplete="off" :value="$product?->name"  />
 
     {{-- Slug --}}
-    <div class="space-y-1">
-        <label for="slug" class="block text-sm font-medium text-slate-300">Slug</label>
-        <input id="slug" name="slug" type="text" autocomplete="off"
-            placeholder="Auto-generated if left blank" value="{{ old('slug', $product?->slug) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('slug') border-red-500 @enderror">
-        @error('slug')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="slug" label="Slug" autocomplete="off" placeholder="Auto-generated if left blank" :value="$product?->slug" />
 
     {{-- Regular Price --}}
-    <div class="space-y-1">
-        <label for="regular_price" class="block text-sm font-medium text-slate-300">Regular Price</label>
-        <input id="regular_price" name="regular_price" type="number" step="0.01" min="0"
-            value="{{ old('regular_price', $product?->regular_price) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('regular_price') border-red-500 @enderror">
-        @error('regular_price')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="regular_price" label="Regular Price" type="number" step="0.01" min="0" :value="$product?->regular_price" />
 
     {{-- Sale Price --}}
-    <div class="space-y-1">
-        <label for="sale_price" class="block text-sm font-medium text-slate-300">Sale Price</label>
-        <input id="sale_price" name="sale_price" type="number" step="0.01" min="0"
-            value="{{ old('sale_price', $product?->sale_price) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('sale_price') border-red-500 @enderror">
-        @error('sale_price')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="sale_price" label="Sale Price" type="number" step="0.01" min="0" :value="$product?->sale_price" />
 
     {{-- SKU --}}
-    <div class="space-y-1">
-        <label for="sku" class="block text-sm font-medium text-slate-300">SKU</label>
-        <input id="sku" name="sku" type="text" autocomplete="off" value="{{ old('sku', $product?->sku) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('sku') border-red-500 @enderror">
-        @error('sku')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="sku" label="SKU" autocomplete="off" :value="$product?->sku" />
 
     {{-- Stock Quantity --}}
-    <div class="space-y-1">
-        <label for="stock_quantity" class="block text-sm font-medium text-slate-300">Stock Quantity</label>
-        <input id="stock_quantity" name="stock_quantity" type="number" min="0"
-            value="{{ old('stock_quantity', $product?->stock_quantity) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('stock_quantity') border-red-500 @enderror">
-        @error('stock_quantity')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="stock_quantity" label="Stock Quantity" type="number" min="0" :value="$product?->stock_quantity" />
 
     {{-- Stock Status --}}
     <div class="space-y-1">
@@ -172,7 +126,8 @@
             <div class="gallery-input-row flex items-start gap-2">
                 <input id="images" name="images[]" type="file" accept="image/*" multiple
                     class="gallery-image-input w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 file:mr-3 file:rounded file:border-0 file:bg-slate-800 file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-slate-200 hover:file:bg-slate-700 @error('images.*') border-red-500 @enderror">
-                <button type="button" class="remove-gallery-image rounded-md border border-slate-700 px-2.5 py-2 text-sm text-red-400 hover:bg-slate-800"
+                <button type="button"
+                    class="remove-gallery-image rounded-md border border-slate-700 px-2.5 py-2 text-sm text-red-400 hover:bg-slate-800"
                     aria-label="Remove image input" hidden>&times;</button>
             </div>
         </div>
@@ -294,15 +249,7 @@
     </script>
 
     {{-- Short Description (Full Width) --}}
-    <div class="space-y-1 md:col-span-2">
-        <label for="short_description" class="block text-sm font-medium text-slate-300">Short Description</label>
-        <input id="short_description" name="short_description" type="text" autocomplete="off"
-            value="{{ old('short_description', $product?->short_description) }}"
-            class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 @error('short_description') border-red-500 @enderror">
-        @error('short_description')
-            <p class="text-sm text-red-400">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-input name="short_description" label="Short Description" autocomplete="off" :value="$product?->short_description" wrapper-class="md:col-span-2" />
 
     {{-- Description (Full Width) --}}
     <div class="space-y-1 md:col-span-2">

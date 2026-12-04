@@ -81,7 +81,7 @@ class ProductController extends Controller
         }
         if ($request->hasFile('images')) {
             $validated['images'] = collect($request->file('images'))
-                ->map(fn($file) => $file->store('products/gallery', 'public'))
+                ->map(fn ($file) => $file->store('products/gallery', 'public'))
                 ->all();
         }
 
@@ -100,7 +100,17 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        $items = $product->load([
+            'brand',
+            'category',
+            'creator' => function ($query) {
+                $query->select('id', 'name', 'email');
+            },
+        ]);
+
+        // $items = Brand::with(['products'])->get();
+
+        return $items;
     }
 
     /**
@@ -168,7 +178,7 @@ class ProductController extends Controller
 
         if ($request->hasFile('images')) {
             $newImages = collect($request->file('images'))
-                ->map(fn(UploadedFile $file): string => $file->store('products/gallery', 'public'))
+                ->map(fn (UploadedFile $file): string => $file->store('products/gallery', 'public'))
                 ->all();
 
             $validated['images'] = array_merge($product->images ?? [], $newImages);
@@ -193,13 +203,14 @@ class ProductController extends Controller
             Storage::disk('public')->delete($thumbnail);
         }
 
-        foreach ($product->images ?? []  as $img) {
+        foreach ($product->images ?? [] as $img) {
             if (Storage::disk('public')->exists($img)) {
                 Storage::disk('public')->delete($img);
             }
         }
 
         $product->delete();
+
         return redirect()
             ->route('products.index')
             ->with('success', 'Product deleted successfully.');

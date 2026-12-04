@@ -1,5 +1,3 @@
-{{-- @extends('layouts.main_layout') --}}
-
-{{-- @section('content') --}}
-{{--     {{-- Main content area --}} --}}
-{{-- @endsection --}}
+<x-main-layout>
+    <x-top-status />
+</x-main-layout>

@@ -71,6 +71,17 @@ class ProductControllerTest extends TestCase
         $this->assertSame($product->created_by, $updated->created_by);
     }
 
+    public function test_update_displays_success_message_on_index(): void
+    {
+        $product = Product::factory()->create();
+
+        $response = $this->followingRedirects()
+            ->put(route('products.update', $product), $this->validUpdatePayload($product));
+
+        $response->assertOk()
+            ->assertSee('Product updated successfully.');
+    }
+
     public function test_update_replaces_thumbnail_and_deletes_old_file(): void
     {
         Storage::fake('public');
